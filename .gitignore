@@ -2,5 +2,6 @@ node_modules/
 .DS_Store
 .env
 .vscode/
-countries.json
 *.log
+countries.json
+# To include countries.json in the repo, remove or comment the line above before pushing.
