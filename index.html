@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Country Info</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container-fluid py-5">
+  <div class="container">
+    <!-- Header -->
+    <div class="mb-5 d-flex align-items-center justify-content-between">
+      <div>
+        <h1 class="display-4 fw-bold mb-2"><span class="emoji"></span> Country Explorer</h1>
+        <p class="text-muted mb-0">Explore information about countries around the world</p>
+      </div>
+      <div>
+        <button id="themeToggle" class="btn btn-sm btn-outline-dark"><span class="emoji">🌐</span> Dark Mode</button>
+      </div>
+    </div>
+
+    <!-- Search Section -->
+    <div class="row mb-5">
+      <div class="col-lg-10 offset-lg-1">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <div class="mb-3">
+              <label for="searchInput" class="form-label fw-bold">Search Countries</label>
+              <div class="input-group input-group-lg">
+                <input type="text" id="searchInput" class="form-control" placeholder="Enter country name, code, capital, or continent..." autocomplete="off">
+                <button class="btn btn-primary" onclick="searchCountry()">🔍 Search</button>
+                <button class="btn btn-outline-secondary" onclick="resetSearch()">Reset</button>
+              </div>
+            </div>
+            <div class="row g-2">
+              <div class="col-md-3">
+                <label class="form-label fw-bold">Filter by:</label>
+              </div>
+              <div class="col-md-9">
+                <div class="btn-group btn-group-sm" role="group">
+                  <button type="button" class="btn btn-outline-primary active" onclick="filterByType('all', this)" data-filter="all">All Countries</button>
+                  <button type="button" class="btn btn-outline-info" onclick="filterByType('name', this)">By Name</button>
+                  <button type="button" class="btn btn-outline-success" onclick="filterByType('continent', this)">By Continent</button>
+                  <button type="button" class="btn btn-outline-warning" onclick="filterByType('capital', this)">By Capital</button>
+                  <button type="button" class="btn btn-outline-danger" onclick="filterByType('code', this)">By Code</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loadingSpinner" class="text-center mb-4">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="text-muted mt-2">Loading countries...</p>
+    </div>
+
+    <!-- Results Count -->
+    <div id="resultsInfo" class="mb-3 text-center" style="display: none;">
+      <p class="text-muted">Showing <strong id="resultCount">0</strong> countries</p>
+    </div>
+
+    <!-- Countries Grid -->
+    <div class="row g-4" id="countries"></div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
