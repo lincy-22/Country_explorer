@@ -104,7 +104,7 @@ h1 {
   margin-bottom: 0.5rem;
 }
 
-.card p { margin: 0.2rem 0; }
+.card p { margin: 0.2rem 0; color: #ffffff; }
 
 .badge {
   padding: 6px 10px;
@@ -213,11 +213,13 @@ footer.site-footer {
 
 .dark-mode .card {
   background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
-  color: #e6eef8;
+  color: #ffffff;
   border: 1px solid rgba(255,255,255,0.04);
 }
 
-.dark-mode .card-title { color: #fffb; }
+.dark-mode .card-title { color: #ffffff; }
+.dark-mode .card-body { color: #ffffff !important; }
+.dark-mode .card-body p { color: #ffffff !important; }
 .dark-mode .text-muted, .dark-mode .muted { color: #9fb0c8 !important; }
 
 .dark-mode .input-group-lg .form-control {
@@ -239,4 +241,74 @@ footer.site-footer {
   font-size: 1.1em;
   line-height: 1;
   vertical-align: -0.1em;
+}
+
+/* Modal Styling */
+.modal-content {
+  color: #000000;
+  background-color: #ffffff;
+}
+
+.modal-header {
+  color: #000000;
+  border-bottom: 1px solid #e9ecef;
+  background-color: #ffffff;
+}
+
+.modal-body {
+  color: #000000;
+  background-color: #ffffff;
+}
+
+.modal-body p {
+  color: #000000;
+}
+
+.modal-body h3 {
+  color: #000000;
+}
+
+.modal-title {
+  color: #000000;
+}
+
+.dark-mode .modal-content {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.dark-mode .modal-header {
+  background-color: #ffffff;
+  color: #000000;
+  border-bottom-color: #e9ecef;
+}
+
+.dark-mode .modal-body {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.dark-mode .modal-body p {
+  color: #000000;
+}
+
+.dark-mode .modal-body h3 {
+  color: #000000;
+}
+
+/* Fullscreen Modal Adjustments */
+.modal-fullscreen .modal-body {
+  padding: 3rem;
+  display: flex;
+  align-items: center;
+}
+
+.modal-fullscreen .modal-header,
+.modal-fullscreen .modal-footer {
+  background-color: #ffffff;
+}
+
+.dark-mode .modal-fullscreen .modal-header,
+.dark-mode .modal-fullscreen .modal-footer {
+  background-color: #ffffff;
 }

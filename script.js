@@ -166,3 +166,17 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 });
+
+// Function to show country details in modal
+window.showCountryDetails = function(name, code, capital, region, population, flagUrl) {
+  document.getElementById('modalName').textContent = name;
+  document.getElementById('modalCode').textContent = code;
+  document.getElementById('modalCapital').textContent = capital;
+  document.getElementById('modalRegion').textContent = region;
+  document.getElementById('modalPopulation').textContent = population;
+  document.getElementById('modalFlag').src = flagUrl;
+  
+  // Show the modal
+  const modal = new bootstrap.Modal(document.getElementById('countryModal'));
+  modal.show();
+};
